@@ -34,7 +34,7 @@ export const PROFILE = {
   linkedinUrl: "https://www.linkedin.com/in/pritanya-mm",
   githubDisplay: "github.com/pritanyamm",
   githubUrl: "https://github.com/pritanyamm",
-  avatarUrl: "/assets/aistudio/Elegant_Minimalist_Portrait_in_White_54c29b7f.png",
+  avatarUrl: "/assets/aistudio/WhatsApp_Image_2026-12-03_at_23.46.04_9827e0a7.jpeg",
 };
 
 export const FOCUS_AREAS = [

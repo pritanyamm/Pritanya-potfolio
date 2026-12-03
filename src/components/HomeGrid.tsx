@@ -478,13 +478,13 @@ export function HomeGrid({ onScrollToSection }: HomeGridProps) {
 
           {/* Uploaded Real Profile Photograph */}
           <div className="lg:col-span-4 flex flex-col items-center">
-            <div className="relative w-56 h-72 sm:w-64 sm:h-80 rounded-[28px] overflow-hidden border-2 border-[#123D2A]/25 dark:border-[#A3D977]/35 ring-4 ring-[#198754]/10 bg-[#F5F8F3] shadow-xl">
+            <div className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-[300px] lg:h-[300px] aspect-square rounded-[28px] overflow-hidden border-2 border-[#123D2A]/25 dark:border-[#A3D977]/35 ring-4 ring-[#198754]/10 bg-[#F5F8F3] shadow-xl">
               {!avatarError ? (
                 <img
                   src={PROFILE.avatarUrl}
                   alt={`${PROFILE.displayName} — ${PROFILE.primaryRole}`}
                   onError={() => setAvatarError(true)}
-                  className="w-full h-full object-cover object-[50%_12%] brightness-[1.02] contrast-[1.03] saturate-[1.02]"
+                  className="w-full h-full object-cover object-[51%_20%] scale-[1.06] origin-[51%_18%]"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#123D2A] to-[#198754] text-white p-6 text-center">
