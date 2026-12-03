@@ -1,0 +1,232 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Light Sage & Deep Forest Green Palette */
+  --bg: #F5F8F3;
+  --bg-inner: #FFFFFF;
+  --bg-subtle: #EBF2E7;
+  --primary: #123D2A;
+  --secondary: #198754;
+  --accent: #A3D977;
+  --text: #14201A;
+  --text-muted: #52635A;
+  --bead: #198754;
+  --bead-hover: #123D2A;
+  --bead-trail: rgba(18, 61, 42, 0.05);
+  --border: rgba(18, 61, 42, 0.11);
+  --glow: rgba(25, 135, 84, 0.08);
+  --card-glow: 0 2px 18px rgba(18, 61, 42, 0.04);
+}
+
+[data-theme="dark"],
+.dark {
+  /* Deep Charcoal Green Dark Theme */
+  --bg: #101F18;
+  --bg-inner: #162920;
+  --bg-subtle: #1D3529;
+  --primary: #A3D977;
+  --secondary: #2FB377;
+  --accent: #A3D977;
+  --text: #F0F5F1;
+  --text-muted: #9BB0A5;
+  --bead: #2FB377;
+  --bead-hover: #A3D977;
+  --bead-trail: rgba(163, 217, 119, 0.06);
+  --border: rgba(163, 217, 119, 0.14);
+  --glow: rgba(163, 217, 119, 0.08);
+  --card-glow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(25, 135, 84, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+/* Bento Card Surfaces */
+.bento-card {
+  background-color: var(--bg-inner);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-glow);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(25, 135, 84, 0.35);
+  box-shadow: 0 12px 32px rgba(18, 61, 42, 0.08), var(--glow);
+}
+
+[data-theme="dark"] .bento-card:hover,
+.dark .bento-card:hover {
+  border-color: rgba(163, 217, 119, 0.35);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), var(--glow);
+}
+
+/* Subtle Twinkling Ambient Points in Dark Mode */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: #A3D977;
+  border-radius: 50%;
+  opacity: 0;
+  animation: starTwinkle 4s infinite ease-in-out;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 0.45; transform: scale(1.1); }
+}
+
+/* Typing indicator dots */
+.typing-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+}
+.tr-dot {
+  width: 6px;
+  height: 6px;
+  background-color: currentColor;
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: dotPulse 1.2s infinite ease-in-out;
+}
+.tr-dot:nth-child(2) { animation-delay: 0.2s; }
+.tr-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(0.8); opacity: 0.4; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Page reveal */
+.wipe-reveal {
+  animation: wipeIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes wipeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Infinite Horizontal Marquee Ticker */
+.ticker-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, white 12%, white 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, white 12%, white 88%, transparent);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: scrollTicker 24s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollTicker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker-track,
+  .star,
+  .wipe-reveal {
+    animation: none !important;
+  }
+}
+
+/* High-contrast print styles for Resume */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+  }
+
+  #root, .stars-container, header, footer, main, .no-print {
+    display: none !important;
+  }
+
+  #printable-resume-container {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@media screen {
+  #printable-resume-container {
+    display: none;
+  }
+}

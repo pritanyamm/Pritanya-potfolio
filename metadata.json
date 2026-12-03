@@ -1,0 +1,10 @@
+{
+  "name": "Pritanya M M — AI & Data Science Portfolio",
+  "description": "Personal portfolio of Pritanya M M, showcasing AI, Machine Learning, Data Analytics, and Full-Stack Development projects, experience, and skills.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
